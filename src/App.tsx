@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import TimeToolsPage from './pages/TimeToolsPage';
@@ -111,7 +111,7 @@ const RouteWrapper: React.FC<{ children: React.ReactNode; path: string }> = ({ c
 function App() {
   return (
     <HelmetProvider>
-      <Router basename="/utility-tools">
+      <Router>
         <div className="min-h-screen bg-gray-50">
         <Header />
         <main className="container mx-auto px-4 py-8">
