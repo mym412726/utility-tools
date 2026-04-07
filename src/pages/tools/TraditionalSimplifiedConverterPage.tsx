@@ -1,0 +1,125 @@
+import React, { useState } from 'react';
+import { Languages, ArrowRightLeft, Copy, Check, Trash2 } from 'lucide-react';
+import * as OpenCC from 'opencc-js';
+
+const TraditionalSimplifiedConverterPage: React.FC = () => {
+  const [inputText, setInputText] = useState('');
+  const [outputText, setOutputText] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [direction, setDirection] = useState<'s2t' | 't2s'>('s2t');
+
+  const handleConvert = (text: string, currentDirection: 's2t' | 't2s') => {
+    if (!text) {
+      setOutputText('');
+      return;
+    }
+    
+    // opencc-js provides converter factory
+    try {
+      const converter = OpenCC.Converter({ from: currentDirection === 's2t' ? 'cn' : 'tw', to: currentDirection === 's2t' ? 'tw' : 'cn' });
+      setOutputText(converter(text));
+    } catch (e) {
+      console.error(e);
+      setOutputText('转换出错');
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const text = e.target.value;
+    setInputText(text);
+    handleConvert(text, direction);
+  };
+
+  const toggleDirection = () => {
+    const newDirection = direction === 's2t' ? 't2s' : 's2t';
+    setDirection(newDirection);
+    handleConvert(inputText, newDirection);
+  };
+
+  const handleCopy = () => {
+    if (!outputText) return;
+    navigator.clipboard.writeText(outputText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleClear = () => {
+    setInputText('');
+    setOutputText('');
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto p-6">
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-2">
+          <Languages className="w-8 h-8 text-blue-600" />
+          简繁体转换
+        </h1>
+        <p className="text-gray-600">
+          支持简体中文和繁体中文之间的互相转换，实时预览结果。
+        </p>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-4 text-lg font-medium text-gray-700 bg-gray-50 px-4 py-2 rounded-lg border">
+            <span className={direction === 's2t' ? 'text-blue-600' : ''}>简体中文</span>
+            <button 
+              onClick={toggleDirection}
+              className="p-2 hover:bg-gray-200 rounded-full transition-colors"
+              title="切换转换方向"
+            >
+              <ArrowRightLeft className="w-5 h-5" />
+            </button>
+            <span className={direction === 't2s' ? 'text-blue-600' : ''}>繁体中文</span>
+          </div>
+          
+          <div className="flex gap-3">
+            <button
+              onClick={handleClear}
+              className="px-4 py-2 flex items-center gap-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+            >
+              <Trash2 className="w-4 h-4" />
+              清空
+            </button>
+            <button
+              onClick={handleCopy}
+              className="px-4 py-2 flex items-center gap-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copied ? '已复制' : '复制结果'}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-gray-700">
+              输入 ({direction === 's2t' ? '简体' : '繁体'})
+            </label>
+            <textarea
+              value={inputText}
+              onChange={handleInputChange}
+              placeholder="在此输入需要转换的文本..."
+              className="w-full h-96 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none text-base leading-relaxed"
+            />
+          </div>
+          
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-gray-700">
+              结果 ({direction === 's2t' ? '繁体' : '简体'})
+            </label>
+            <textarea
+              value={outputText}
+              readOnly
+              placeholder="转换结果将显示在这里..."
+              className="w-full h-96 p-4 border border-gray-200 rounded-lg bg-gray-50 outline-none resize-none text-base leading-relaxed text-gray-800"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TraditionalSimplifiedConverterPage;
