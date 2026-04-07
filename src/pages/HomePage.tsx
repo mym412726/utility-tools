@@ -80,10 +80,60 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Tool Categories */}
-      <section className="space-y-8">
-        <h2 className="text-3xl font-bold text-center text-gray-800">工具分类</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Featured Tools Section - QR Code and Barcode */}
+      <section className="py-8 max-w-5xl mx-auto">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-gray-800">热门生成工具</h2>
+          <p className="text-gray-500 mt-2">一键生成高清二维码与标准商品条码</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* QR Code Card */}
+          <Link to="/tools/qrcode" className="group block relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-8 text-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+            <div className="relative z-10 flex flex-col items-center text-center space-y-4">
+              <div className="p-4 bg-white/20 rounded-2xl backdrop-blur-sm group-hover:scale-110 transition-transform duration-300">
+                <QrCode className="w-16 h-16 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold">二维码生成器</h2>
+              <p className="text-blue-100 text-lg">
+                快速生成高清、可定制的二维码，支持网址、文本、名片等多种格式，本地处理极速安全。
+              </p>
+              <div className="pt-4 flex items-center text-white font-semibold">
+                立即使用 <span className="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+              </div>
+            </div>
+            {/* Background Decorations */}
+            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-48 h-48 bg-white opacity-10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-black opacity-10 rounded-full blur-2xl"></div>
+          </Link>
+
+          {/* Barcode Card */}
+          <Link to="/tools/barcode" className="group block relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-8 text-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+            <div className="relative z-10 flex flex-col items-center text-center space-y-4">
+              <div className="p-4 bg-white/20 rounded-2xl backdrop-blur-sm group-hover:scale-110 transition-transform duration-300">
+                <Barcode className="w-16 h-16 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold">条形码生成器</h2>
+              <p className="text-emerald-100 text-lg">
+                支持 Code128, EAN, UPC 等几十种国际标准条码格式，一键导出超清图片，电商仓储必备。
+              </p>
+              <div className="pt-4 flex items-center text-white font-semibold">
+                立即使用 <span className="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+              </div>
+            </div>
+            {/* Background Decorations */}
+            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-48 h-48 bg-white opacity-10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-black opacity-10 rounded-full blur-2xl"></div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Tool Categories (Secondary Features) */}
+      <section className="space-y-8 pt-8 border-t border-gray-200">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-800">更多附加工具</h2>
+          <p className="text-gray-500 mt-2">文本、图片、网络、时间等几十种实用小工具</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {toolCategories.map((category, index) => (
             <div key={index} className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6">
               <div className="flex items-center space-x-4 mb-4">
