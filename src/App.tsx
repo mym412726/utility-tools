@@ -111,7 +111,7 @@ const RouteWrapper: React.FC<{ children: React.ReactNode; path: string }> = ({ c
 function App() {
   return (
     <HelmetProvider>
-      <Router>
+      <Router basename="/utility-tools">
         <div className="min-h-screen bg-gray-50">
         <Header />
         <main className="container mx-auto px-4 py-8">
